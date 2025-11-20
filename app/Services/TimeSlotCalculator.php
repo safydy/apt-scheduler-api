@@ -17,6 +17,7 @@ class TimeSlotCalculator
      * 2. Filters out slots that are already booked (reserved or confirmed)
      *
      * @param array $availabilities Array of availability records with date, start_time, end_time
+     * (we assume they don't span accross 02 days)
      * @param array $appointments Array of appointment records with start_time
      * @param string $date Date in Y-m-d format
      * @return array Array of available slot start times in ISO8601 format
