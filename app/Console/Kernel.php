@@ -12,7 +12,10 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        // Run every minute to check for expired reservations
+        $schedule->command('appointments:expire-reservations')
+            ->everyMinute()
+            ->withoutOverlapping(); // Prevent concurrent runs
     }
 
     /**
