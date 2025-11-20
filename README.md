@@ -22,6 +22,7 @@ php artisan tinker
 >>> App\Storage\InMemoryProviderStore::getInstance()->all();
 >>> App\Storage\InMemoryClientStore::getInstance()->all();
 >>> App\Storage\InMemoryAvailabilityStore::getInstance()->all();
+>>> App\Storage\InMemoryAppointmentStore::getInstance()->all();
 ```
 
 ### Status flow diagram
