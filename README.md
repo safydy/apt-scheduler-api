@@ -25,6 +25,36 @@ php artisan tinker
 >>> App\Storage\InMemoryAppointmentStore::getInstance()->all();
 ```
 
+### Tests
+```
+# Run all unit tests
+php artisan test --testsuite=Unit
+
+# Run specific test
+php artisan test --filter InMemoryProviderStoreTest
+
+# Run with coverage (if you have Xdebug installed)
+php artisan test --coverage
+
+# Run in parallel (faster)
+php artisan test --parallel
+```
+
+### Insuring the 5min expiration time is checked
+I've added a laravel scheduler in `app/Console/Kernel.php` that runs every minute to check for expired appointments.
+- For local development, you can run `php artisan schedule:work` in a separate terminal to have it running.
+- For production, you should set up a cron job to run `php artisan schedule:run` every minute.
+```
+# Edit crontab
+crontab -e
+
+# Add this line (runs every minute)
+* * * * * cd /path/to/your/project && php artisan schedule:run >> /dev/null 2>&1
+```
+
+## Notes about the implementations
+I structured the application using Repository Pattern to abstract data access, making it trivial to swap in-memory storage for Eloquent later. All business logic lives in Service classes, keeping controllers thin and focused on HTTP concerns. I used Form Requests for validation, API Resources for consistent response formatting, and implemented comprehensive testing covering unit and feature scenarios.
+
 ### Status flow diagram
 ```
 ┌─────────────┐
@@ -50,19 +80,4 @@ php artisan tinker
 │  Slot Stays  │                  │  Slot Becomes  │
 │   Booked     │                  │   Available    │
 └──────────────┘                  └────────────────┘
-```
-
-### Tests
-```
-# Run all unit tests
-php artisan test --testsuite=Unit
-
-# Run specific test
-php artisan test --filter InMemoryProviderStoreTest
-
-# Run with coverage (if you have Xdebug installed)
-php artisan test --coverage
-
-# Run in parallel (faster)
-php artisan test --parallel
 ```
