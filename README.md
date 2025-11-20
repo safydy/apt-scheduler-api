@@ -50,3 +50,18 @@ php artisan tinker
 │   Booked     │                  │   Available    │
 └──────────────┘                  └────────────────┘
 ```
+
+### Tests
+```
+# Run all unit tests
+php artisan test --testsuite=Unit
+
+# Run specific test
+php artisan test --filter InMemoryProviderStoreTest
+
+# Run with coverage (if you have Xdebug installed)
+php artisan test --coverage
+
+# Run in parallel (faster)
+php artisan test --parallel
+```
