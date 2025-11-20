@@ -23,3 +23,30 @@ php artisan tinker
 >>> App\Storage\InMemoryClientStore::getInstance()->all();
 >>> App\Storage\InMemoryAvailabilityStore::getInstance()->all();
 ```
+
+### Status flow diagram
+```
+┌─────────────┐
+│   Reserve   │  ← Client calls POST /appointments/reserve
+│   Slot      │
+└──────┬──────┘
+       │
+       │ Status: "reserved"
+       │ reserved_at: now()
+       │
+       ├───────────────────────────────────┐
+       │                                   │
+       ▼                                   ▼
+┌──────────────┐                  ┌────────────────┐
+│   Confirm    │                  │  Wait 5+ min   │
+│ Within 5 min │                  │  No confirm    │
+└──────┬───────┘                  └────────┬───────┘
+       │                                   │
+       │ Status: "confirmed"               │ Status: "expired"
+       │                                   │ (auto or manual)
+       ▼                                   ▼
+┌──────────────┐                  ┌────────────────┐
+│  Slot Stays  │                  │  Slot Becomes  │
+│   Booked     │                  │   Available    │
+└──────────────┘                  └────────────────┘
+```

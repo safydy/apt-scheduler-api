@@ -71,7 +71,26 @@ class InMemoryAppointmentStore
         ));
     }
 
+    public function getConfirmedByProvider(int $providerId): array
+    {
+        return array_values(array_filter(
+            $this->appointments,
+            fn($apt) => $apt['provider_id'] === $providerId && $apt['status'] === 'confirmed'
+        ));
+    }
 
+    public function getExpiredReservations(): array
+    {
+        $fiveMinutesAgo = now()->subMinutes(5);
+
+        return array_values(array_filter(
+            $this->appointments,
+            function($apt) use ($fiveMinutesAgo) {
+                return $apt['status'] === 'reserved'
+                    && Carbon::parse($apt['reserved_at'])->lt($fiveMinutesAgo);
+            }
+        ));
+    }
     public function all(): array
     {
         return array_values($this->appointments);

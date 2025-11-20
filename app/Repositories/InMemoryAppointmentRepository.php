@@ -25,4 +25,14 @@ class InMemoryAppointmentRepository implements AppointmentRepositoryInterface
     {
         return InMemoryAppointmentStore::getInstance()->getByProviderAndDate($providerId, $date);
     }
+
+    public function getConfirmedByProvider(int $providerId): array
+    {
+        return InMemoryAppointmentStore::getInstance()->getConfirmedByProvider($providerId);
+    }
+
+    public function getExpiredReservations(): array
+    {
+        return InMemoryAppointmentStore::getInstance()->getExpiredReservations();
+    }
 }

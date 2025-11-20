@@ -11,4 +11,8 @@ interface AppointmentRepositoryInterface
     public function update(int $id, array $data): ?array;
 
     public function getByProviderAndDate(int $providerId, string $date): array;
+
+    public function getConfirmedByProvider(int $providerId): array;
+
+    public function getExpiredReservations(): array;
 }
